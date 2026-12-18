@@ -17,10 +17,13 @@ Selenium WebDriver 4.25.0 + JUnit 5.10.2, Java 17, Maven.
 2. Run the HospitalManagement web app on `http://localhost:8080/HospitalManagement_war/`.
 3. In `AdminEmployeeTest.java`, replace every `CHANGE_ME` (admin login, link hrefs and field names) with the real values from your pages.
 4. Run the tests:
-   - VS Code: Testing sidebar (flask icon) → run `AdminEmployeeTest`
-   - IntelliJ: right-click `AdminEmployeeTest` → Run
+   - Eclipse: File → Import → Maven → Existing Maven Projects (this folder), then right-click `AdminEmployeeTest.java` → Run As → JUnit Test
    - Terminal: `mvn test`
 5. Screenshots are saved in `screenshots/AUTO-LOG-10.png` to `AUTO-LOG-12.png`.
+
+## Execution records
+
+Manual execution record (TC-43 – TC-59), automation record and automated execution record (AUTO-10 – AUTO-12): see [docs/execution-records.md](docs/execution-records.md).
 
 ## How to find the real field names
 
