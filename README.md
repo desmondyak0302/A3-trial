@@ -1,7 +1,7 @@
 # Hospital Management System – Admin Module Automated Tests (trial)
 
 Module T4: Admin Employee Management & Search
-Selenium WebDriver 4.13.0 + JUnit 5.10.2, Java 8, Maven.
+Selenium WebDriver 4.25.0 + JUnit 5.10.2, Java 17, Maven.
 
 ## Test scripts
 

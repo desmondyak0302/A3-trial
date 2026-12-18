@@ -35,7 +35,7 @@ Summary: 17 executed, 16 Pass, 1 Fail (TC-45 → DEF-03).
 
 | Item | Details |
 |---|---|
-| Tool and Version | Selenium WebDriver 4.13.0, JUnit Jupiter (JUnit 5) 5.10.2, Java JDK 8 (Amazon Corretto 8), Maven |
+| Tool and Version | Selenium WebDriver 4.25.0, JUnit Jupiter (JUnit 5) 5.10.2, Java JDK 17, Maven |
 | Browser | Google Chrome (latest stable, driver managed by Selenium Manager) |
 | Environment | Windows [version], Eclipse IDE [version], MySQL 8.0 (`hospitaldb`), Apache Tomcat local server (`http://localhost:8080/HospitalManagement/`) |
 | Test file | `src/test/java/AdminEmployeeTest.java` |

@@ -128,8 +128,8 @@ public class AdminEmployeeTest {
     // Saves a picture of the screen into the screenshots folder
     private void screenshot(String fileName) throws Exception {
         Path src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE).toPath();
-        Files.createDirectories(Paths.get("screenshots"));
-        Files.copy(src, Paths.get("screenshots", fileName), StandardCopyOption.REPLACE_EXISTING);
+        Files.createDirectories(Path.of("screenshots"));
+        Files.copy(src, Path.of("screenshots", fileName), StandardCopyOption.REPLACE_EXISTING);
     }
 
     // Runs AFTER every test: close Chrome
