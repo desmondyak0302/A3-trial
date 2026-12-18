@@ -1,62 +1,107 @@
 import org.junit.jupiter.api.*;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.Select;
+import java.nio.file.*;
 
-import static org.junit.jupiter.api.Assertions.*;
+/**
+ * Module T4: Admin Employee Management & Search (Desmond Yak Teik Jun)
+ * AUTO-10 / TC-43, AUTO-11 / TC-46, AUTO-12 / TC-53
+ *
+ * Before running: replace every CHANGE_ME with the real value from your pages
+ * (right-click the field in Chrome -> Inspect -> copy its name="..." / href="...").
+ */
+public class AdminEmployeeTest {
 
-/** AUTO-10 to AUTO-12: add employee (TC-43), search employee (TC-46), mobile length (TC-53). */
-@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
-public class AdminEmployeeTest extends BaseTest {
+    private static final String BASE_URL = "http://localhost:8080/HospitalManagement_war/";
+    private WebDriver driver;
 
+    // Runs BEFORE every test: open Chrome and log in as Admin
     @BeforeEach
-    void loginAsAdmin() {
-        login("Admin", ADMIN_ID, ADMIN_PASS);
-        waitForText("Welcome");
+    public void setUp() throws InterruptedException {
+        driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        driver.get(BASE_URL);
+
+        driver.findElement(By.cssSelector("form[action='login.html'] button[type='submit']")).click();
+        Thread.sleep(1000);
+
+        new Select(driver.findElement(By.name("role"))).selectByVisibleText("Admin");
+        driver.findElement(By.name("username")).sendKeys("ADMIN_USERNAME");   // CHANGE_ME
+        driver.findElement(By.name("password")).sendKeys("ADMIN_PASSWORD");   // CHANGE_ME
+        driver.findElement(By.xpath("//button[@type='submit']")).click();
+        Thread.sleep(1000);
     }
 
-    @Test @Order(1)
-    @DisplayName("AUTO-10 / TC-43: Admin adds a new Doctor employee with valid data")
-    void auto10_addEmployeeValid() {
-        // TODO check: link and field names on the add employee form
-        clickLink("addEmployee");
-        type(By.name("name"), "Tan Xiao Ming");
-        select(By.name("role"), "Doctor");
-        type(By.name("mobile"), "0111234567");
-        type(By.name("adhar"), "985023329833");
-        clickSubmit();
+    // AUTO-10 / TC-43: Add employee with valid data
+    @Test
+    public void testTC43_AddEmployeeValid() throws Exception {
+        driver.findElement(By.cssSelector("a[href='addEmployee.html']")).click();   // CHANGE_ME
+        Thread.sleep(1000);
 
-        waitForText("Successfully");
+        driver.findElement(By.name("name")).sendKeys("Tan Xiao Ming");             // CHANGE_ME
+        new Select(driver.findElement(By.name("role"))).selectByVisibleText("Doctor"); // CHANGE_ME
+        driver.findElement(By.name("mobile")).sendKeys("0111234567");              // CHANGE_ME
+        driver.findElement(By.name("adhar")).sendKeys("985023329833");             // CHANGE_ME
+        driver.findElement(By.xpath("//button[@type='submit']")).click();
+        Thread.sleep(1500);
+
+        String bodyText = driver.findElement(By.tagName("body")).getText();
+        System.out.println("TC-43 Body Text: " + bodyText);
         screenshot("AUTO-LOG-10.png");
 
-        assertTrue(pageContainsAny("Successfully"), "Employee should be added");
-        // NOTE: delete this test employee afterwards to restore the baseline database
+        Assertions.assertTrue(bodyText.contains("Successfully"),
+                "Employee should be added successfully");
     }
 
-    @Test @Order(2)
-    @DisplayName("AUTO-11 / TC-46: Admin searches employee EMP101")
-    void auto11_searchEmployee() {
-        clickLink("searchEmployee");
-        type(By.name("employeeId"), "EMP101");
-        clickSubmit();
+    // AUTO-11 / TC-46: Search employee EMP101
+    @Test
+    public void testTC46_SearchEmployee() throws Exception {
+        driver.findElement(By.cssSelector("a[href='searchEmployee.html']")).click(); // CHANGE_ME
+        Thread.sleep(1000);
 
-        waitForText("EMP101");
+        driver.findElement(By.name("employeeId")).sendKeys("EMP101");              // CHANGE_ME
+        driver.findElement(By.xpath("//button[@type='submit']")).click();
+        Thread.sleep(1500);
+
+        String bodyText = driver.findElement(By.tagName("body")).getText();
+        System.out.println("TC-46 Body Text: " + bodyText);
         screenshot("AUTO-LOG-11.png");
 
-        assertTrue(pageContainsAny("EMP101"), "Employee EMP101 should appear in the search result");
+        Assertions.assertTrue(bodyText.contains("EMP101"),
+                "EMP101 should appear in the search result");
     }
 
-    @Test @Order(3)
-    @DisplayName("AUTO-12 / TC-53: 7-digit mobile number is rejected")
-    void auto12_mobileBelowMinLength() {
-        clickLink("addEmployee");
-        WebElement mobile = driver.findElement(By.name("mobile"));
-        mobile.clear();
-        mobile.sendKeys("0118734");           // 7 digits
-        clickSubmit();
+    // AUTO-12 / TC-53: Mobile number with only 7 digits must be rejected
+    @Test
+    public void testTC53_MobileTooShort() throws Exception {
+        driver.findElement(By.cssSelector("a[href='addEmployee.html']")).click();   // CHANGE_ME
+        Thread.sleep(1000);
 
-        System.out.println("TC-53 validation message: " + validationMessage(mobile));
+        WebElement mobile = driver.findElement(By.name("mobile"));                 // CHANGE_ME
+        mobile.clear();
+        mobile.sendKeys("0118734");   // 7 digits
+        driver.findElement(By.xpath("//button[@type='submit']")).click();
+        Thread.sleep(1000);
+
+        String validationMsg = mobile.getAttribute("validationMessage");
+        System.out.println("TC-53 Validation Message: " + validationMsg);
         screenshot("AUTO-LOG-12.png");
 
-        assertFalse(isValid(mobile), "A 7-digit mobile number should fail validation");
+        Assertions.assertFalse(validationMsg.isEmpty(),
+                "7-digit mobile number should be blocked");
+    }
+
+    // Saves a picture of the screen into the screenshots folder
+    private void screenshot(String fileName) throws Exception {
+        Path src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE).toPath();
+        Files.createDirectories(Path.of("screenshots"));
+        Files.copy(src, Path.of("screenshots", fileName), StandardCopyOption.REPLACE_EXISTING);
+    }
+
+    // Runs AFTER every test: close Chrome
+    @AfterEach
+    public void tearDown() {
+        if (driver != null) driver.quit();
     }
 }

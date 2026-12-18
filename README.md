@@ -15,17 +15,17 @@ Selenium WebDriver 4.25.0 + JUnit 5.10.2, Java 17, Maven.
 
 1. Start MySQL 8.0 with `hospitaldb` (baseline employee EMP101 must exist).
 2. Run the HospitalManagement web app on `http://localhost:8080/HospitalManagement_war/`.
-3. In `BaseTest.java`, check `BASE_URL` and fill in the admin username and password.
+3. In `AdminEmployeeTest.java`, replace every `CHANGE_ME` (admin login, link hrefs and field names) with the real values from your pages.
 4. Run the tests:
    - VS Code: Testing sidebar (flask icon) → run `AdminEmployeeTest`
    - IntelliJ: right-click `AdminEmployeeTest` → Run
    - Terminal: `mvn test`
 5. Screenshots are saved in `screenshots/AUTO-LOG-10.png` to `AUTO-LOG-12.png`.
 
-## Before the first real run
+## How to find the real field names
 
-Lines marked `// TODO check:` use guessed link and field names. Open the page in Chrome,
-right-click the field → Inspect, and replace the `name` / `href` with the real one.
+Log in as Admin in Chrome, open the page, right-click the field → Inspect,
+and copy its `name="..."` (or the link's `href="..."`) into the line marked `CHANGE_ME`.
 
 ## After running
 
