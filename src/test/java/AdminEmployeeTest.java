@@ -36,7 +36,7 @@ public class AdminEmployeeTest {
 
     // AUTO-10 / TC-43: Admin registers a new Doctor with complete valid data
     @Test
-    public void testTC43_AddEmployeeValid() throws Exception {
+    public void testTC43_AddNewEmployeeValid() throws Exception {
         openMenu("Add");
         driver.findElement(byPlaceholder("First Name")).sendKeys("Tan");
         driver.findElement(byPlaceholder("Middle Name")).sendKeys("Xiao");
@@ -68,7 +68,7 @@ public class AdminEmployeeTest {
 
     // AUTO-11 / TC-46: Search employee by valid Employee ID EMP101
     @Test
-    public void testTC46_SearchEmployee() throws Exception {
+    public void testTC46_SearchEmployeeByID() throws Exception {
         openMenu("Search");
         WebElement employeeId = driver.findElement(byPlaceholder("EMPxxx"));
         employeeId.sendKeys("EMP101");
@@ -85,7 +85,7 @@ public class AdminEmployeeTest {
 
     // AUTO-12 / TC-53: Search Employee by a 7-digit Mobile No must be blocked
     @Test
-    public void testTC53_MobileTooShort() throws Exception {
+    public void testTC53_SearchEmployeeMobileLength() throws Exception {
         openMenu("Search");
         String searchPageUrl = driver.getCurrentUrl();
         WebElement mobile = driver.findElement(byPlaceholder("10 digit"));
