@@ -7,7 +7,7 @@ Manual results come from the recorded execution in the Test Case Design document
 
 ## 1. Manual Test Execution Record
 
-Precondition for all cases: logged in as Admin. Evidence files go in `evidence/manual/`.
+Precondition for all cases: logged in as Admin (test account EMP104). Evidence files go in `evidence/manual/`.
 
 | TC ID | Test Data | Expected Result | Actual Result | Status | Execution Date | Evidence | Defect ID |
 |---|---|---|---|---|---|---|---|

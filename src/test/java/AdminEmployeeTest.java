@@ -29,9 +29,9 @@ public class AdminEmployeeTest {
         Thread.sleep(1000);
 
         new Select(driver.findElement(By.name("role"))).selectByVisibleText("Administrator"); // CHANGE_ME: text shown in the Role list
-        driver.findElement(By.name("username")).sendKeys("ADMIN_USERNAME");   // CHANGE_ME
+        driver.findElement(By.name("username")).sendKeys("EMP104");           // Admin test account
         WebElement password = driver.findElement(By.name("password"));
-        password.sendKeys("ADMIN_PASSWORD");                                   // CHANGE_ME
+        password.sendKeys("EMP104");                                           // Admin test account
         submitFormOf(password);
         Thread.sleep(1000);
     }
