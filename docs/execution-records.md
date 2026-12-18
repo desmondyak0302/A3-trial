@@ -37,7 +37,7 @@ Summary: 17 executed, 16 Pass, 1 Fail (TC-45 → DEF-03).
 |---|---|
 | Tool and Version | Selenium WebDriver 4.25.0, JUnit Jupiter (JUnit 5) 5.10.2, Java JDK 17, Maven |
 | Browser | Google Chrome (latest stable, driver managed by Selenium Manager) |
-| Environment | Windows [version], Eclipse IDE [version], MySQL 8.0 (`hospitaldb`), Apache Tomcat local server (`http://localhost:8080/HospitalManagement_war/`) |
+| Environment | Windows [version], Eclipse IDE [version], MySQL 8.0 (`hospitaldb`), Apache Tomcat local server (`http://localhost:8080/HospitalManagement/`) |
 | Test file | `src/test/java/AdminEmployeeTest.java` |
 
 **Run instructions**
@@ -51,7 +51,7 @@ Summary: 17 executed, 16 Pass, 1 Fail (TC-45 → DEF-03).
 **Known limitations**
 
 - Scripts need the local server and baseline database records; AUTO-10 adds a record that must be removed before re-running.
-- Locators (`By.name`, `By.cssSelector`, `By.xpath`) depend on the current HTML attributes and must be updated if the pages change.
+- Locators (placeholder text, labels and menu link text) depend on the current pages and must be updated if the pages change.
 - Browser validation pop-ups ("Please fill out this field", "Please lengthen this text…") are checked through the field's `validationMessage` property, not visually.
 - TC-45 (DEF-03) is not automated because the system currently returns an HTTP 400 error.
 

@@ -10,53 +10,49 @@ import java.nio.file.*;
  * AUTO-11 / TC-46  Search Employee by valid Employee ID EMP101   (FEAT-10)
  * AUTO-12 / TC-53  Search Employee by 7-digit Mobile No          (FEAT-10)
  *
- * Before running: replace every CHANGE_ME with the real value from your pages
- * (right-click the field in Chrome -> Inspect -> copy its name="..." / href="...").
+ * Fields are found by their placeholder text and labels as shown on the pages.
  */
 public class AdminEmployeeTest {
 
-    private static final String BASE_URL = "http://localhost:8080/HospitalManagement_war/"; // CHANGE_ME if your URL differs
+    // Eclipse runs the app at /HospitalManagement/ (check the address bar in Chrome)
+    private static final String BASE_URL = "http://localhost:8080/HospitalManagement/";
     private WebDriver driver;
 
-    // Runs BEFORE every test: open Chrome and log in as Admin
+    // Runs BEFORE every test: open Chrome and log in as Admin (EMP104)
     @BeforeEach
     public void setUp() throws InterruptedException {
         driver = new ChromeDriver();
         driver.manage().window().maximize();
-        driver.get(BASE_URL);
-
-        driver.findElement(By.cssSelector("form[action='login.html'] button[type='submit']")).click();
+        driver.get(BASE_URL + "login.html");
         Thread.sleep(1000);
 
-        new Select(driver.findElement(By.name("role"))).selectByVisibleText("Administrator"); // CHANGE_ME: text shown in the Role list
-        driver.findElement(By.name("username")).sendKeys("EMP104");           // Admin test account
-        WebElement password = driver.findElement(By.name("password"));
-        password.sendKeys("EMP104");                                           // Admin test account
+        new Select(driver.findElement(By.xpath("(//select)[1]"))).selectByVisibleText("Administrator");
+        WebElement password = driver.findElement(By.xpath("//input[@type='password']"));
+        password.findElement(By.xpath("preceding::input[1]")).sendKeys("EMP104");   // Username
+        password.sendKeys("EMP104");                                                 // Password
         submitFormOf(password);
-        Thread.sleep(1000);
+        Thread.sleep(1500);
     }
 
     // AUTO-10 / TC-43: Admin registers a new Doctor with complete valid data
     @Test
     public void testTC43_AddEmployeeValid() throws Exception {
-        driver.findElement(By.cssSelector("a[href='addEmployee.html']")).click();   // CHANGE_ME
-        Thread.sleep(1000);
-
-        driver.findElement(By.name("firstName")).sendKeys("Tan");                    // CHANGE_ME
-        driver.findElement(By.name("lastName")).sendKeys("Xiao Ming");               // CHANGE_ME
-        driver.findElement(By.name("birthdate")).sendKeys("03021998");               // CHANGE_ME (date box: type digits dd mm yyyy)
-        new Select(driver.findElement(By.name("gender"))).selectByVisibleText("Male"); // CHANGE_ME
-        driver.findElement(By.name("email")).sendKeys("xiaoming@gmail.com");         // CHANGE_ME
-        driver.findElement(By.name("mobile")).sendKeys("0111234567");                // CHANGE_ME
-        driver.findElement(By.name("adhar")).sendKeys("985023329833");               // CHANGE_ME
-        driver.findElement(By.name("country")).sendKeys("Malaysia");                 // CHANGE_ME
-        driver.findElement(By.name("state")).sendKeys("Kedah");                      // CHANGE_ME
-        driver.findElement(By.name("city")).sendKeys("Kulim");                       // CHANGE_ME
-        driver.findElement(By.name("residentialAddress")).sendKeys("123, Jalan Sini Sana"); // CHANGE_ME
-        driver.findElement(By.name("permanentAddress")).sendKeys("23, Kampung Baru");       // CHANGE_ME
-        new Select(driver.findElement(By.name("role"))).selectByVisibleText("Doctor");      // CHANGE_ME
-        driver.findElement(By.name("qualification")).sendKeys("MBBS");               // CHANGE_ME
-        WebElement specialization = driver.findElement(By.name("specialization"));   // CHANGE_ME
+        openMenu("Add");
+        driver.findElement(byPlaceholder("First Name")).sendKeys("Tan");
+        driver.findElement(byPlaceholder("Last Name")).sendKeys("Xiao Ming");
+        driver.findElement(By.xpath("//input[@type='date']")).sendKeys("03021998");   // dd/mm/yyyy
+        new Select(fieldAfterLabel("Gender", "select")).selectByVisibleText("Male");
+        driver.findElement(byPlaceholder("Enter Email")).sendKeys("xiaoming@gmail.com");
+        driver.findElement(byPlaceholder("Enter Mobile No")).sendKeys("0111234567");
+        driver.findElement(byPlaceholder("Enter Adhar No")).sendKeys("985023329833");
+        driver.findElement(byPlaceholder("Enter Country")).sendKeys("Malaysia");
+        driver.findElement(byPlaceholder("Enter State")).sendKeys("Kedah");
+        driver.findElement(byPlaceholder("Enter City")).sendKeys("Kulim");
+        fieldAfterLabel("Residential Address", "textarea").sendKeys("123, Jalan Sini Sana");
+        fieldAfterLabel("Permanent Address", "textarea").sendKeys("23, Kampung Baru");
+        new Select(fieldAfterLabel("Role", "select")).selectByVisibleText("Doctor");
+        driver.findElement(byPlaceholder("Enter Qualification")).sendKeys("MBBS");
+        WebElement specialization = driver.findElement(byPlaceholder("Enter Specialization"));
         specialization.sendKeys("Cardiologist");
         submitFormOf(specialization);
         Thread.sleep(1500);
@@ -72,10 +68,8 @@ public class AdminEmployeeTest {
     // AUTO-11 / TC-46: Search employee by valid Employee ID EMP101
     @Test
     public void testTC46_SearchEmployee() throws Exception {
-        driver.findElement(By.cssSelector("a[href='searchEmployee.html']")).click(); // CHANGE_ME
-        Thread.sleep(1000);
-
-        WebElement employeeId = driver.findElement(By.name("employeeId"));         // CHANGE_ME
+        openMenu("Search");
+        WebElement employeeId = driver.findElement(byPlaceholder("EMPxxx"));
         employeeId.sendKeys("EMP101");
         submitFormOf(employeeId);
         Thread.sleep(1500);
@@ -91,10 +85,9 @@ public class AdminEmployeeTest {
     // AUTO-12 / TC-53: Search Employee by a 7-digit Mobile No must be blocked
     @Test
     public void testTC53_MobileTooShort() throws Exception {
-        driver.findElement(By.cssSelector("a[href='searchEmployee.html']")).click(); // CHANGE_ME
-        Thread.sleep(1000);
-
-        WebElement mobile = driver.findElement(By.name("mobile"));                 // CHANGE_ME
+        openMenu("Search");
+        String searchPageUrl = driver.getCurrentUrl();
+        WebElement mobile = driver.findElement(byPlaceholder("10 digit"));
         mobile.sendKeys("0118734");   // 7 digits
         submitFormOf(mobile);
         Thread.sleep(1000);
@@ -105,8 +98,24 @@ public class AdminEmployeeTest {
 
         Assertions.assertTrue(validationMsg.startsWith("Please lengthen this text to 10 characters or more"),
                 "7-digit mobile number should be blocked with the length message");
-        Assertions.assertTrue(driver.getCurrentUrl().contains("searchEmployee"),     // CHANGE_ME: part of the search page URL
+        Assertions.assertEquals(searchPageUrl, driver.getCurrentUrl(),
                 "Search should be halted (still on the Search Employee page)");
+    }
+
+    // Opens the Admin menu link whose text contains the word (e.g. "Add Employee", "Search Employee")
+    private void openMenu(String word) throws InterruptedException {
+        driver.findElement(By.xpath("//a[contains(normalize-space(.),'" + word + "') and contains(.,'Employee')]")).click();
+        Thread.sleep(1000);
+    }
+
+    // Finds an input by its grey placeholder text (e.g. "Enter Email")
+    private By byPlaceholder(String text) {
+        return By.cssSelector("[placeholder='" + text + "']");
+    }
+
+    // Finds the first <select>/<textarea> that comes after a label such as "Gender"
+    private WebElement fieldAfterLabel(String label, String tag) {
+        return driver.findElement(By.xpath("//*[normalize-space(text())='" + label + "']/following::" + tag + "[1]"));
     }
 
     // Clicks the Submit/Search button of the SAME form as this field
