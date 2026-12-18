@@ -14,7 +14,7 @@ Selenium WebDriver 4.25.0 + JUnit 5.10.2, Java 17, Maven.
 ## How to run
 
 1. Start MySQL 8.0 with `hospitaldb` (baseline employee EMP101 must exist).
-2. Run the HospitalManagement web app on `http://localhost:8080/HospitalManagement/`.
+2. Run the HospitalManagement web app on `http://localhost:8080/HospitalManagement_war/`.
 3. In `BaseTest.java`, check `BASE_URL` and fill in the admin username and password.
 4. Run the tests:
    - VS Code: Testing sidebar (flask icon) → run `AdminEmployeeTest`

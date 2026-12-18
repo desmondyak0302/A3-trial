@@ -19,8 +19,7 @@ import java.time.Duration;
 public abstract class BaseTest {
 
     // ---------- Environment ----------
-    protected static final String BASE_URL = "http://localhost:8080/HospitalManagement/";
-    protected static final String LOGIN_PAGE = BASE_URL + "login.html";
+    protected static final String BASE_URL = "http://localhost:8080/HospitalManagement_war/";
 
     // ---------- Admin account ----------
     // TODO: fill in the real admin login used in your system
@@ -44,9 +43,15 @@ public abstract class BaseTest {
 
     // ---------- Helpers ----------
 
-    /** Opens the login page, picks a role, types username + password and submits. */
+    /**
+     * Same login flow as the group's other scripts:
+     * open the home page, click the button that leads to login.html,
+     * then pick a role, type username + password and submit.
+     */
     protected void login(String role, String username, String password) {
-        driver.get(LOGIN_PAGE);
+        driver.get(BASE_URL);
+        wait.until(ExpectedConditions.elementToBeClickable(
+                By.cssSelector("form[action='login.html'] button[type='submit']"))).click();
         wait.until(ExpectedConditions.presenceOfElementLocated(By.name("role")));
         new Select(driver.findElement(By.name("role"))).selectByVisibleText(role);
         type(By.name("username"), username);
