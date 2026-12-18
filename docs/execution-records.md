@@ -11,7 +11,7 @@ Precondition for all cases: logged in as Admin (test account EMP104). Evidence f
 
 | TC ID | Test Data | Expected Result | Actual Result | Status | Execution Date | Evidence | Defect ID |
 |---|---|---|---|---|---|---|---|
-| TC-43 | Name: Tan Xiao Ming, Birthday: 03/02/1998, Gender: Male, Email: xiaoming@gmail.com, Mobile No: 0111234567, Adhar No: 985023329833, Country: Malaysia, State: Kedah, City: Kulim, Residential Address: 123, Jalan Sini Sana, Permanent Address: 23, Kampung Baru, Role: Doctor, Qualification: MBBS, Specialization: Cardiologist | Operation succeeds; confirmation message is displayed; new Employee ID is generated | Operation succeeds; confirmation message is displayed; new Employee ID is generated | Pass | [dd/mm/yyyy] | EV-TC43.png | – |
+| TC-43 | First Name: Tan, Middle Name: Xiao, Last Name: Ming, Birthday: 03/02/1998, Gender: Male, Email: xiaoming@gmail.com, Mobile No: 0111234567, Adhar No: 985023329833, Country: Malaysia, State: Kedah, City: Kulim, Residential Address: 123, Jalan Sini Sana, Permanent Address: 23, Kampung Baru, Role: Doctor, Qualification: MBBS, Specialization: Cardiologist | Operation succeeds; confirmation message is displayed; new Employee ID is generated | Operation succeeds; confirmation message is displayed; new Employee ID is generated | Pass | [dd/mm/yyyy] | EV-TC43.png | – |
 | TC-44 | Email: (blank); other fields as TC-43 | Form submission is halted; "Please fill out this field" is displayed | Form submission is halted; "Please fill out this field" is displayed | Pass | [dd/mm/yyyy] | EV-TC44.png | – |
 | TC-45 | Mobile No: 002\*%!@#%; other fields as TC-43 | System rejects the input with a user-friendly validation message; no HTTP 400 crash | System returns an HTTP 400 Bad Request error; no user-friendly validation message | Fail | [dd/mm/yyyy] | EV-TC45.png | DEF-03 |
 | TC-46 | Employee ID: EMP101 | Full profile details of EMP101 are displayed | The employee's information is displayed | Pass | [dd/mm/yyyy] | EV-TC46.png | – |
@@ -59,6 +59,6 @@ Summary: 17 executed, 16 Pass, 1 Fail (TC-45 → DEF-03).
 
 | Script / Test ID | Mapped TC ID | Test Data | Execution Date | Result | Log / Screenshot | Repository Path |
 |---|---|---|---|---|---|---|
-| AUTO-10 | TC-43 | Name: Tan Xiao Ming, Role: Doctor, Mobile: 0111234567, Adhar: 985023329833 (all other fields as TC-43) | [dd/mm/yyyy] | [Pass / Fail] | screenshots/AUTO-LOG-10.png | src/test/java/AdminEmployeeTest.java |
+| AUTO-10 | TC-43 | First Name: Tan, Middle Name: Xiao, Last Name: Ming, Role: Doctor, Mobile: 0111234567, Adhar: 985023329833 (all other fields as TC-43) | [dd/mm/yyyy] | [Pass / Fail] | screenshots/AUTO-LOG-10.png | src/test/java/AdminEmployeeTest.java |
 | AUTO-11 | TC-46 | Employee ID: EMP101 | [dd/mm/yyyy] | [Pass / Fail] | screenshots/AUTO-LOG-11.png | src/test/java/AdminEmployeeTest.java |
 | AUTO-12 | TC-53 | Mobile No: 0118734 (7 digits) | [dd/mm/yyyy] | [Pass / Fail] | screenshots/AUTO-LOG-12.png | src/test/java/AdminEmployeeTest.java |

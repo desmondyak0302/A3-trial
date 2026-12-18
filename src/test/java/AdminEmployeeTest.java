@@ -39,7 +39,8 @@ public class AdminEmployeeTest {
     public void testTC43_AddEmployeeValid() throws Exception {
         openMenu("Add");
         driver.findElement(byPlaceholder("First Name")).sendKeys("Tan");
-        driver.findElement(byPlaceholder("Last Name")).sendKeys("Xiao Ming");
+        driver.findElement(byPlaceholder("Middle Name")).sendKeys("Xiao");
+        driver.findElement(byPlaceholder("Last Name")).sendKeys("Ming");
         driver.findElement(By.xpath("//input[@type='date']")).sendKeys("03021998");   // dd/mm/yyyy
         new Select(fieldAfterLabel("Gender", "select")).selectByVisibleText("Male");
         driver.findElement(byPlaceholder("Enter Email")).sendKeys("xiaoming@gmail.com");
