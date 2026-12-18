@@ -22,13 +22,7 @@ public abstract class BaseTest {
     protected static final String BASE_URL = "http://localhost:8080/HospitalManagement/";
     protected static final String LOGIN_PAGE = BASE_URL + "login.html";
 
-    // ---------- Baseline accounts (hospitaldb) ----------
-    protected static final String RECEPTIONIST_ID = "EMP105";
-    protected static final String RECEPTIONIST_PASS = "920385967123";
-
-    protected static final String DOCTOR_ID = "EMP110";
-    protected static final String DOCTOR_PASS = "zheng031";
-
+    // ---------- Admin account ----------
     // TODO: fill in the real admin login used in your system
     protected static final String ADMIN_ID = "ADMIN_ID_HERE";
     protected static final String ADMIN_PASS = "ADMIN_PASSWORD_HERE";
