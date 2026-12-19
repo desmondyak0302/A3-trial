@@ -2,6 +2,8 @@ import org.junit.jupiter.api.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.Select;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.nio.file.*;
 
 /**
@@ -17,6 +19,10 @@ public class AdminEmployeeTest {
     // Eclipse runs the app at /HospitalManagement/ (check the address bar in Chrome)
     private static final String BASE_URL = "http://localhost:8080/HospitalManagement/";
     private WebDriver driver;
+
+    // Hide Selenium's harmless "Unable to find CDP" warnings
+    private static final Logger SELENIUM_LOG = Logger.getLogger("org.openqa.selenium");
+    static { SELENIUM_LOG.setLevel(Level.SEVERE); }
 
     // Runs BEFORE every test: open Chrome and log in as Admin (EMP104)
     @BeforeEach
